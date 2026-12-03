@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Wurzel – München</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#fbf3e6;--ink:#241812;--muted:#6d5b4e;--a:#e4572e;--b:#f2a541;--c:#2e7d6b;--card:#fff9ef;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a120e;--ink:#fbf1e3;--muted:#b8a595;--card:#261b15}}
+:root[data-theme="dark"]{--bg:#1a120e;--ink:#fbf1e3;--muted:#b8a595;--card:#261b15}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1}
+/* glass nav */
+.nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));width:min(760px,calc(100% - 24px));height:64px;border-radius:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;
+background:rgba(255,255,255,.12);
+-webkit-backdrop-filter:blur(10px) saturate(1.7) brightness(1.08);backdrop-filter:blur(10px) saturate(1.7) brightness(1.08);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 18px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.18);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.nav.lens{backdrop-filter:url(#lg) blur(1.5px) saturate(1.8) brightness(1.1)}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.nav ul{display:flex;gap:clamp(10px,2.5vw,26px);list-style:none;margin:0;padding:0}
+.nav a{color:inherit;text-decoration:none;font-size:15px;font-weight:500}
+.pill{background:#fff;color:#241812!important;text-shadow:none;border-radius:24px;padding:10px 20px;font-weight:500}
+@media(max-width:560px){.nav ul li:not(:last-child){display:none}}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(18px,5vw,64px) 64px;background:
+radial-gradient(circle at 15% 20%,var(--b) 0 18%,transparent 19%),radial-gradient(circle at 85% 35%,var(--c) 0 22%,transparent 23%),
+repeating-linear-gradient(90deg,var(--a) 0 56px,#c4431f 56px 112px)}
+.hero h1{font-size:clamp(64px,16vw,230px);font-weight:800;color:#fff7e8;letter-spacing:-.04em}
+.hero p{max-width:480px;color:#fff7e8;font-size:19px;margin:20px 0 0}
+.band{padding:40px 0;overflow:hidden;background:var(--ink);color:var(--bg)}
+.band div{white-space:nowrap;font:800 clamp(34px,7vw,84px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em;animation:m 28s linear infinite}
+@keyframes m{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.band div{animation:none}}
+section{padding:clamp(60px,9vw,120px) clamp(18px,5vw,64px);max-width:1200px;margin:auto}
+h2{font-size:clamp(40px,7vw,86px);font-weight:800;letter-spacing:-.03em;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{border-radius:28px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;color:#fff8ea}
+.card h3{font-size:34px;font-weight:800}.card b{font:800 44px Fraunces,Georgia,serif}
+.c1{background:linear-gradient(150deg,var(--a),#8f2410)}.c2{background:linear-gradient(150deg,var(--c),#17463b)}.c3{background:linear-gradient(150deg,var(--b),#b46a0c)}.c4{background:linear-gradient(150deg,#5b3a8a,#2c1a4d)}
+.stripes{height:340px;border-radius:28px;background:repeating-linear-gradient(0deg,var(--c) 0 36px,var(--b) 36px 72px)}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.about p{color:var(--muted);font-size:19px}
+footer{background:var(--ink);color:var(--bg);padding:56px clamp(18px,5vw,64px) calc(56px + env(safe-area-inset-bottom,0px))}
+footer h2{font-size:clamp(34px,6vw,70px);margin-bottom:12px}
+footer p{margin:0;opacity:.8}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="lgmap" x="0" y="0" width="760" height="64" preserveAspectRatio="none" result="m"/>
+    <feDisplacementMap in="SourceGraphic" in2="m" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="logo">Wurzel</div>
+  <ul><li><a href="#menu">Speisekarte</a></li><li><a href="#rreth">Über uns</a></li><li><a class="pill" href="#kontakt">Reservieren</a></li></ul>
+</nav>
+
+<div class="hero">
+  <h1>Café<br>Wurzel</h1>
+  <p>Frisch geröstet jeden Morgen, mitten in München. Scroll nach unten und sieh, wie sich die Welt unter dem Menü verbiegt.</p>
+</div>
+<div class="band"><div>Espresso ✦ Filterkaffee ✦ Cappuccino ✦ Gebäck ✦ Espresso ✦ Filterkaffee ✦ Cappuccino ✦ Gebäck ✦ </div></div>
+
+<section id="menu">
+  <h2>Speisekarte</h2>
+  <div class="grid">
+    <div class="card c1"><h3>Espresso</h3><b>2,80 €</b></div>
+    <div class="card c2"><h3>Filterkaffee</h3><b>3,90 €</b></div>
+    <div class="card c3"><h3>Cappuccino</h3><b>4,20 €</b></div>
+    <div class="card c4"><h3>Cold brew</h3><b>4,80 €</b></div>
+  </div>
+</section>
+<div style="padding:0 clamp(18px,5vw,64px);max-width:1200px;margin:auto"><div class="stripes"></div></div>
+
+<section id="rreth">
+  <div class="about">
+    <h2>Geröstet<br>mit Liebe</h2>
+    <p>Unsere Bohnen kaufen wir direkt von kleinen Farmen und rösten sie jeden Morgen selbst. Ohne Hektik: nur guter Kaffee und ein freier Tisch für dich.</p>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <h2>Besuch uns in München</h2>
+  <p>Musterstraße 12, 80331 München · täglich 07:30–19:00 · +49 89 000 000 00</p>
+</footer>
+
+<script>
+(function(){
+var nav=document.getElementById('nav'),img=document.getElementById('lgmap');
+var chromium=/Chrome\//.test(navigator.userAgent)&&!/OPR|Firefox/.test(navigator.userAgent);
+var weak=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2||matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!chromium||weak)return; /* fallback: simple frosted glass */
+function build(){
+  var w=Math.round(nav.offsetWidth),h=Math.round(nav.offsetHeight),r=h/2,bez=h*.5;
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  var x=c.getContext('2d'),d=x.createImageData(w,h),a=d.data;
+  for(var j=0;j<h;j++)for(var i=0;i<w;i++){
+    var dx=i+.5-w/2,dy=j+.5-h/2,sx=dx<0?-1:1,sy=dy<0?-1:1;
+    var px=Math.abs(dx)-(w/2-r),py=Math.abs(dy)-(h/2-r);
+    var ox=Math.max(px,0),oy=Math.max(py,0),out=Math.sqrt(ox*ox+oy*oy);
+    var sd=out+Math.min(Math.max(px,py),0)-r,dist=-sd,k=(j*w+i)*4,R=128,G=128;
+    if(dist>=0&&dist<bez){
+      var t=1-dist/bezel(bez),mag=t*t*t,nx,ny;
+      if(px>0&&py>0){nx=sx*ox/out;ny=sy*oy/out}else if(px>py){nx=sx;ny=0}else{nx=0;ny=sy}
+      R=128-nx*mag*127;G=128-ny*mag*127;
+    }
+    a[k]=R;a[k+1]=G;a[k+2]=128;a[k+3]=255;
+  }
+  x.putImageData(d,0,0);
+  var url=c.toDataURL();
+  img.setAttribute('href',url);img.setAttributeNS('http://www.w3.org/1999/xlink','href',url);
+  img.setAttribute('width',w);img.setAttribute('height',h);
+  nav.classList.add('lens');
+}
+function bezel(b){return b}
+build();
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,200)});
+})();
+</script>
+</body>
+</html>
